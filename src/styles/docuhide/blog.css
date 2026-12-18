@@ -53,6 +53,30 @@ main.interior {
   background-color: var(--clr-light-900);
   color: var(--clr-dark-900);
 }
+
+/* Fixed header starts transparent. Hold the banner in that gap until scroll. */
+main.interior[data-type='nav-space'] {
+  --allocated-space: 55px;
+  padding-top: var(--allocated-space);
+}
+@media (min-width: 1000px) {
+  .no-touchevents main.interior[data-type='nav-space'] {
+    --allocated-space: 142px;
+  }
+  .touchevents main.interior[data-type='nav-space'] {
+    --allocated-space: 85px;
+  }
+}
+main.interior[data-type='nav-space']::before {
+  background: url(/images/banners/bg-hero.webp);
+  width: 100%;
+  height: var(--allocated-space);
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
 img,
 svg,
 picture {
@@ -351,6 +375,13 @@ header[data-watching='in-view'] .primary-navigation[data-collapsed='false'] > li
 .primary-navigation li:nth-child(6) {
   transition-delay: 1s;
 }
+/* Banner sits behind the transparent header. Keep the nav light until the solid bar. */
+html.docuhide-interior:not(.scrolling) header .underline-nav-link,
+html.docuhide-interior:not(.scrolling) header nav .btn[data-color='accent1'] {
+  color: var(--clr-light-900);
+  border-color: var(--clr-light-900);
+}
+
 .scrolling header {
   background: var(--clr-dark-900);
   padding-block-start: 0.25rem;
