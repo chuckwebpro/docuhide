@@ -11,11 +11,11 @@ concurrency:
 
 jobs:
   deploy:
-    name: Build and upload to site.docuhide.com
+    name: Build and upload to staging.docuhide.com
     runs-on: ubuntu-latest
     environment: staging
     env:
-      SITE_URL: https://site.docuhide.com
+      SITE_URL: ${{ secrets.SITE_URL }}
     steps:
       - uses: actions/checkout@v4
 

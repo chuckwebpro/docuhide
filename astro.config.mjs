@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 const EXCLUDED_FROM_SITEMAP = ['/thank-you/', '/styleguide/', '/dhoverview/'];
 
-/** Set SITE_URL in CI for staging (e.g. https://site.docuhide.com). */
+/** Set SITE_URL in CI. Production is https://www.docuhide.com; staging is https://staging.docuhide.com. */
 const SITE_URL = (process.env.SITE_URL || 'https://www.docuhide.com').replace(/\/$/, '');
 
 // https://astro.build/config

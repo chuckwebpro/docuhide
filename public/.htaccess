@@ -20,7 +20,7 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
-  # Bare production domain → www (staging hosts like site.docuhide.com are unchanged).
+  # Bare production domain → www (staging.docuhide.com is unchanged).
   RewriteCond %{HTTP_HOST} ^docuhide\.com$ [NC]
   RewriteRule ^(.*)$ https://www.docuhide.com/$1 [R=301,L]
 

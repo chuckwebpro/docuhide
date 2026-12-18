@@ -28,7 +28,9 @@ the same page.
 2. Issue the SSL certificate (AutoSSL) **before** the first deploy — `.htaccess`
    force-redirects to HTTPS and will loop against a missing certificate.
 3. Create an FTP account scoped to the document root.
-4. Add repository secrets in GitHub → Settings → Secrets → Actions:
+4. Add secrets on each GitHub environment (Settings → Environments), not as
+   shared repository secrets. `production` deploys `www.docuhide.com`;
+   `staging` deploys `staging.docuhide.com`.
 
    | Secret           | Value                                    |
    | ---------------- | ---------------------------------------- |
@@ -36,30 +38,29 @@ the same page.
    | `FTP_USERNAME`   | The scoped FTP account                   |
    | `FTP_PASSWORD`   | Its password                             |
    | `FTP_SERVER_DIR` | `public_html/` (trailing slash required) |
+   | `SITE_URL`       | Public origin for that environment       |
 
-5. Set the public origin at build time with **`SITE_URL`** (canonical URLs,
-   sitemap, schema, and `robots.txt` all follow it). Production uses
-   `https://www.docuhide.com`; staging uses `https://site.docuhide.com`.
+5. `SITE_URL` is read from the environment at build time (canonical URLs,
+   sitemap, schema, and `robots.txt` all follow it). Production is
+   `https://www.docuhide.com`; staging is `https://staging.docuhide.com`.
 
 ## Deploying
 
-| Workflow             | Environment  | `SITE_URL`                  | Trigger                |
-| -------------------- | ------------ | --------------------------- | ---------------------- |
-| `deploy.yml`         | `production` | `https://www.docuhide.com`  | push to `main`, manual |
-| `deploy-staging.yml` | `staging`    | `https://site.docuhide.com` | push to `main`, manual |
+| Workflow             | Environment  | `SITE_URL` secret              | Trigger                |
+| -------------------- | ------------ | ------------------------------ | ---------------------- |
+| `deploy.yml`         | `production` | `https://www.docuhide.com`     | push to `main`, manual |
+| `deploy-staging.yml` | `staging`    | `https://staging.docuhide.com` | push to `main`, manual |
 
-Both run `verify` → `build` → FTP upload of `dist/`. Create a GitHub
-**environment** named `staging` with FTP secrets scoped to the staging document
-root (e.g. `public_html/` for `site.docuhide.com`). Reuse the same
-`FTP_SERVER` / account or use staging-specific credentials.
+Both run `verify` → `build` → FTP upload of `dist/`. Each job sets
+`environment`, so `FTP_*` and `SITE_URL` come from that environment's secrets.
 
 Staging is **indexable** (`Allow: /` in `robots.txt`, no `noindex`) so PageSpeed,
-Rich Results, and schema validators can crawl `https://site.docuhide.com/`.
+Rich Results, and schema validators can crawl `https://staging.docuhide.com/`.
 
 Local staging build:
 
 ```bash
-SITE_URL=https://site.docuhide.com npm run build
+SITE_URL=https://staging.docuhide.com npm run build
 ```
 
 Manual fallback: `npm run build` and upload the contents of `dist/`.
