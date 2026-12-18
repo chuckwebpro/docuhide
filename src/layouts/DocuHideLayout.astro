@@ -11,6 +11,7 @@ import DocuHideFooter from '../components/docuhide/DocuHideFooter.astro';
 import ScheduleDemoDialog from '../components/docuhide/ScheduleDemoDialog.astro';
 import VideoPanel from '../components/docuhide/VideoPanel.astro';
 import RecaptchaV2 from '../components/forms/RecaptchaV2.astro';
+import LogDash from '../components/analytics/LogDash.astro';
 import { site } from '../config/site';
 
 interface Props {
@@ -81,6 +82,7 @@ const stylesheet = articleSchema
     <link rel="stylesheet" href={stylesheet} />
     <SEO {...seo} />
     <Schema breadcrumbs={breadcrumbs} article={articleSchema} />
+    <LogDash />
     <slot name="head" />
   </head>
   <body>

@@ -111,7 +111,7 @@ export const site: SiteConfig = {
   recaptchaVersion: 'v2',
 
   analytics: {
-    logdash: '',
+    logdash: 'b47648cc-ef07-4867-b95c-33c0817de32c',
     ga4: '',
     gtm: '',
     metaPixel: '',
