@@ -124,14 +124,11 @@
       });
 
     dialog.addEventListener('click', (event) => {
-      const rect = dialog.getBoundingClientRect();
-      if (
-        event.clientY < rect.top ||
-        event.clientY > rect.bottom ||
-        event.clientX < rect.left ||
-        event.clientX > rect.right
-      ) {
+      // Backdrop only — rect checks close the drawer when a <select> option is chosen
+      // because the menu paints outside the dialog's bounding box.
+      if (event.target === dialog) {
         dialog.close?.();
+        dialog.removeAttribute('open');
       }
     });
   }
